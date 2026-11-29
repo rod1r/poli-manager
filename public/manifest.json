@@ -1,6 +1,6 @@
 {
-  "name": "FP-UNA Manager — Horarios y exámenes",
-  "short_name": "FP-UNA",
+  "name": "Poli Manager — Horarios y exámenes",
+  "short_name": "Poli",
   "description": "Organiza materias, horarios, exámenes, asistencia y calificaciones de FP-UNA.",
   "start_url": "./index.html",
   "scope": "./",

@@ -5,7 +5,7 @@ primary_target: "src/App.tsx"
 related_targets: ["src/components/schedule/ScheduleView.tsx","src/components/explorer/ExplorerView.tsx","src/components/grades/GradesView.tsx"]
 ---
 
-# App shell — FP-UNA Manager
+# App shell — Poli Manager
 
 ## Scope
 
@@ -25,7 +25,7 @@ Answer the three daily questions in seconds; add, edit or delete an exam; import
 
 ## Proof / content
 
-Realistic synthetic catalog, schedules and exams, clearly labelled as demo data. No invented testimonials, usage metrics or institutional claims. The Excel parser, the localStorage schema (`fpuna-manager-state`, v3), relative paths, `public/manifest.json` and `public/sw.js` stay intact.
+Realistic synthetic catalog, schedules and exams, clearly labelled as demo data. No invented testimonials, usage metrics or institutional claims. The Excel parser, the localStorage schema (`fpuna-manager-state`, v3) and relative paths stay intact; the PWA manifest and service worker preserve install and offline behaviour.
 
 ## Constraints
 

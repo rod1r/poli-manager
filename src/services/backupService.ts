@@ -16,7 +16,7 @@ export function downloadBackup(catalog: Subject[], enrolled: EnrolledSubject[], 
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "fpuna-manager-respaldo.json";
+  anchor.download = "poli-manager-respaldo.json";
   anchor.click();
   URL.revokeObjectURL(url);
 }

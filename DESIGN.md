@@ -1,4 +1,4 @@
-# Diseño — FP-UNA Manager
+# Diseño — Poli Manager
 
 Dirección: **La app estándar**. Una herramienta de productividad académica de precisión, con las convenciones de su categoría —jerarquía tipográfica clara, datos tabulares, estados semánticos— sin motivos ornamentales ni ironía. El listón de craft es Linear, Things 3 y Apple Calendar: silencio visual, densidad bien administrada y microinteracciones que confirman sin llamar la atención.
 
@@ -176,7 +176,7 @@ Catálogo de secciones agrupado por semestre. Encabezado con conteo y aviso de c
 
 ## PWA y datos
 
-- `public/manifest.json` y `public/sw.js` quedan intactos: el splash y los iconos conservan la identidad navy existente. El tema de la interfaz no altera los assets de instalación.
+- `public/manifest.json` y `public/sw.js` conservan el splash y los iconos con la identidad navy existente. El tema de la interfaz no altera los assets de instalación.
 - El estado sigue en `localStorage` bajo `fpuna-manager-state`, versión 3, con la misma forma. Solo se agregaron helpers de presentación en `src/lib`.
 - El parser de Excel, el exportador de respaldo y las rutas relativas no cambiaron de contrato.
 - Las fuentes se sirven desde el bundle y se precachean con la app; no hay requests a terceros.

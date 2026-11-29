@@ -92,15 +92,15 @@ export function Header({ view, onNavigate, themeMode, onThemeChange }: HeaderPro
         <a
           className="brand"
           href="#contenido"
-          aria-label="FP-UNA Manager, ir a Explorar"
+          aria-label="Poli Manager, ir a Explorar"
           onClick={(event) => {
             event.preventDefault();
             goHome();
           }}
         >
-          <span className="brand-mark" aria-hidden="true">FP</span>
+          <span className="brand-mark" aria-hidden="true">PM</span>
           <span className="brand-text">
-            <strong>FP-UNA</strong>
+            <strong>Poli</strong>
             <small>Manager académico</small>
           </span>
         </a>
@@ -171,15 +171,15 @@ export function Header({ view, onNavigate, themeMode, onThemeChange }: HeaderPro
           <a
             className="brand"
             href="#contenido"
-            aria-label="FP-UNA Manager, ir a Explorar"
+            aria-label="Poli Manager, ir a Explorar"
             onClick={(event) => {
               event.preventDefault();
               goHome();
             }}
           >
-            <span className="brand-mark" aria-hidden="true">FP</span>
+            <span className="brand-mark" aria-hidden="true">PM</span>
             <span className="brand-text">
-              <strong>FP-UNA</strong>
+              <strong>Poli</strong>
               <small>Manager académico</small>
             </span>
           </a>

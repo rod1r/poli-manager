@@ -1,4 +1,4 @@
-# FP-UNA Manager
+# Poli Manager
 
 PWA mobile-first y client-side para importar planillas `.xlsx` y `.xls`, organizar secciones y horarios, gestionar fechas de exámenes, asistencia y cálculos de calificaciones.
 
@@ -21,7 +21,7 @@ La aplicación se compila con rutas relativas (`./`) para poder alojarse en la r
 
 ## GitHub Pages
 
-El workflow `.github/workflows/deploy.yml` compila y publica `dist/` en cada `push` a `main`. En la configuración del repositorio, selecciona **GitHub Actions** como origen de despliegue de Pages. La compilación usa rutas relativas para funcionar bajo `/fpuna-manager/`.
+El workflow `.github/workflows/deploy.yml` compila y publica `dist/` en cada `push` a `main`. En la configuración del repositorio, selecciona **GitHub Actions** como origen de despliegue de Pages. La compilación usa rutas relativas para funcionar bajo `/poli-manager/`.
 
 La aplicación inicia con una sección demostrativa claramente identificada. Importa la planilla oficial `.xlsx` o `.xls` desde el encabezado para trabajar con el catálogo y las fechas de exámenes de todas las hojas reconocidas. El lector maneja encabezados de varias filas, celdas combinadas, fechas seriales y textuales, y horas en formato Excel.
 

@@ -11,9 +11,9 @@ function hashManifest(manifest) {
 }
 
 const cacheVersion = hashManifest(precacheManifest);
-const precacheName = `fpuna-manager-precache-${cacheVersion}`;
-const runtimeName = `fpuna-manager-runtime-${cacheVersion}`;
-const staticName = `fpuna-manager-static-${cacheVersion}`;
+const precacheName = `poli-manager-precache-${cacheVersion}`;
+const runtimeName = `poli-manager-runtime-${cacheVersion}`;
+const staticName = `poli-manager-static-${cacheVersion}`;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -28,7 +28,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const activeCaches = new Set([precacheName, runtimeName, staticName]);
     const oldCaches = (await caches.keys()).filter((name) =>
-      (name.startsWith("fpuna-manager-") && !activeCaches.has(name)) || name.startsWith("workbox-precache-"),
+      (name.startsWith("poli-manager-") && !activeCaches.has(name)) || name.startsWith("workbox-precache-"),
     );
     await Promise.all(oldCaches.map((name) => caches.delete(name)));
     await self.clients.claim();

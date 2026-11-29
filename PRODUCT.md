@@ -12,7 +12,7 @@ Estudiantes de la Facultad Politécnica de la Universidad Nacional de Asunción 
 
 ## Product Purpose
 
-FP-UNA Manager convierte las planillas oficiales de la facultad en una agenda académica personal que funciona sin conexión. Reúne horario semanal, fechas de exámenes, control de asistencia y simulación de calificaciones en una sola app local. El éxito es responder en segundos, con una sola mano y sin distracciones, las preguntas que un estudiante se hace todos los días.
+Poli Manager convierte las planillas oficiales de la facultad en una agenda académica personal que funciona sin conexión. Reúne horario semanal, fechas de exámenes, control de asistencia y simulación de calificaciones en una sola app local. El éxito es responder en segundos, con una sola mano y sin distracciones, las preguntas que un estudiante se hace todos los días.
 
 ## Positioning
 
@@ -31,14 +31,14 @@ Importa las planillas `.xlsx` / `.xls` oficiales directamente en el navegador, s
 - Importación de planillas `.xlsx` / `.xls` y restauración/descarga de respaldos JSON.
 - Catálogo de secciones, horario semanal, agenda de exámenes editable, asistencia por materia y calculadora de PEP/RP/nota.
 - Persistencia exclusiva en `localStorage` (clave `fpuna-manager-state`, versión 3) y migración de datos previos.
-- PWA con rutas relativas, `public/manifest.json` y `public/sw.js`; ambos archivos se preservan intactos.
+- PWA con rutas relativas y `public/manifest.json` / `public/sw.js` que mantienen los contratos de instalación y uso sin conexión.
 - Sin backend, sin autenticación, sin telemetría y sin servicios externos en tiempo de ejecución.
 - El parser de Excel, el esquema de datos y la lógica de dominio existentes no deben alterarse; solo se permiten helpers derivados de presentación.
 - La app debe funcionar instalada en Android/iOS y en navegadores de escritorio modernos.
 
 ## Brand Commitments
 
-- Nombre: FP-UNA Manager. Monograma "FP" conservado como señal de identidad.
+- Nombre: Poli Manager. Monograma "PM" como señal de identidad.
 - Tono: académico, preciso y cercano; sin gamificación, sin hype y sin lenguaje corporativo.
 - Idioma: español de Paraguay.
 - Dirección visual: la app estándar de la categoría, elegida explícitamente como salida permanente. Se ejecuta sin ironía ni motivos ornamentales; el nivel de craft se mide contra Linear, Things 3 y Apple Calendar.
