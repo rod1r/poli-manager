@@ -25,6 +25,15 @@ export default function App() {
         {view === "explore" && <ExplorerView />}
         {view === "schedule" && <ScheduleView onNavigate={setView} />}
         {view === "grades" && <GradesView onNavigate={setView} />}
+        <footer className="app-attribution">
+          <p>
+            Desarrollado por{" "}
+            <a href="https://github.com/rod1r" target="_blank" rel="noreferrer">
+              Rodrigo Cubilla
+            </a>
+          </p>
+          <p>Proyecto personal independiente, sin afiliación oficial con la FP-UNA.</p>
+        </footer>
       </main>
       <BottomNav view={view} onChange={setView} />
     </div>

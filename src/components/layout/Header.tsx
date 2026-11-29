@@ -161,6 +161,15 @@ export function Header({ view, onNavigate, themeMode, onThemeChange }: HeaderPro
                   <span>Descargar horario PNG</span>
                 </button>
               )}
+              <div className="menu-attribution" role="group" aria-label="Acerca de Poli Manager">
+                <p>
+                  Desarrollado por{" "}
+                  <a href="https://github.com/rod1r" target="_blank" rel="noreferrer" role="menuitem">
+                    Rodrigo Cubilla
+                  </a>
+                </p>
+                <p>Proyecto personal independiente, sin afiliación oficial con la FP-UNA.</p>
+              </div>
             </div>
           </details>
         </div>

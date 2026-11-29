@@ -33,3 +33,11 @@ La pestaña **Mi Horario > Exámenes** ordena las fechas, separa las ya finaliza
 - `src/services`: importación de Excel, exportación PNG y respaldos.
 - `src/store`: estado académico persistido localmente.
 - `src/components`: vistas de exploración, horario y notas.
+
+## Desarrollado por
+
+Rodrigo Cubilla ([github.com/rod1r](https://github.com/rod1r)).
+
+## Descargo de responsabilidad
+
+**Poli Manager** es un proyecto personal e independiente creado con fines educativos y de organización estudiantil. No está afiliado, asociado ni respaldado oficialmente por la Facultad Politécnica de la Universidad Nacional de Asunción (FP-UNA). Los registros oficiales de la institución son la única fuente con validez académica.
