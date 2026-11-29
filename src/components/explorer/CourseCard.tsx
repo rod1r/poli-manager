@@ -1,6 +1,4 @@
 import { AlertTriangle, BookPlus, Check, FlaskConical } from "lucide-react";
-import { parseTimeRange } from "../../domain/schedule";
-import { dayAbbreviation, formatClock } from "../../lib/format";
 import type { Subject } from "../../types/catalog";
 
 export function CourseCard({
@@ -36,29 +34,6 @@ export function CourseCard({
       </div>
 
       {subject.teacher && <p className="course-teacher">{subject.teacher}</p>}
-
-      {subject.schedule.length > 0 && (
-        <ul className="course-schedule" aria-label={`Horario de ${subject.name}`}>
-          {subject.schedule.slice(0, 3).map((block, index) => {
-            const interval = parseTimeRange(block.time);
-            const time = interval ? `${formatClock(interval.start)}–${formatClock(interval.end)}` : block.time;
-            return (
-              <li key={`${block.day}-${index}`} className="course-schedule-row">
-                <span className="course-day">{dayAbbreviation(block.day)}</span>
-                <span className="course-time mono">{time}</span>
-                {block.room && <span className="course-room">{block.room}</span>}
-              </li>
-            );
-          })}
-          {subject.schedule.length > 3 && (
-            <li className="course-schedule-more">+{subject.schedule.length - 3} bloques más</li>
-          )}
-        </ul>
-      )}
-
-      {subject.schedule.length === 0 && (
-        <p className="course-no-schedule">Sin bloques semanales: se cursa solo con derecho a examen final.</p>
-      )}
 
       <div className="course-foot">
         <div className="badges">

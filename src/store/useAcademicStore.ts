@@ -5,13 +5,32 @@ import { createExamId, legacyExamToExam } from "../domain/exams";
 import type { Exam, Subject } from "../types/catalog";
 import { sampleCatalog, sampleExams } from "../data/sampleCatalog";
 
+export interface ExplorerFilters {
+  search: string;
+  campus: string;
+  career: string;
+  shift: string;
+  onlyFinal: boolean;
+}
+
+export const DEFAULT_EXPLORER_FILTERS: ExplorerFilters = {
+  search: "",
+  campus: "Todas las sedes",
+  career: "Todas las carreras",
+  shift: "Todos los turnos",
+  onlyFinal: false,
+};
+
 interface AcademicState {
   catalog: Subject[];
   enrolled: EnrolledSubject[];
   exams: Exam[];
   calculatorGrades: GradeInputs;
+  explorerFilters: ExplorerFilters;
   setCatalog: (subjects: Subject[]) => void;
   importPlan: (subjects: Subject[], exams: Exam[]) => void;
+  updateExplorerFilters: (patch: Partial<ExplorerFilters>) => void;
+  resetExplorerFilters: () => void;
   addSubject: (subject: Subject) => void;
   removeSubject: (id: string) => void;
   updateGrades: (id: string, patch: Partial<GradeInputs>) => void;
@@ -70,12 +89,42 @@ function uniqueExams(exams: Exam[]): Exam[] {
   return [...byId.values()];
 }
 
-function migratePersistedState(persisted: unknown): Pick<AcademicState, "catalog" | "enrolled" | "exams" | "calculatorGrades"> {
+function normalizeExplorerFilters(value: unknown): ExplorerFilters {
+  const data = typeof value === "object" && value !== null ? value as Partial<ExplorerFilters> : {};
+  return {
+    search: typeof data.search === "string" ? data.search : DEFAULT_EXPLORER_FILTERS.search,
+    campus: typeof data.campus === "string" ? data.campus : DEFAULT_EXPLORER_FILTERS.campus,
+    career: typeof data.career === "string" ? data.career : DEFAULT_EXPLORER_FILTERS.career,
+    shift: typeof data.shift === "string" ? data.shift : DEFAULT_EXPLORER_FILTERS.shift,
+    onlyFinal: data.onlyFinal === true,
+  };
+}
+
+function validateExplorerFilters(filters: ExplorerFilters, catalog: Subject[]): ExplorerFilters {
+  const availableCampuses = new Set<string>(catalog.map(({ campus }) => campus));
+  const availableCareers = new Set(catalog.map(({ career }) => career).filter(Boolean));
+  const availableShifts = new Set(catalog.map(({ shift }) => shift).filter(Boolean));
+  return {
+    ...filters,
+    campus: filters.campus === DEFAULT_EXPLORER_FILTERS.campus || availableCampuses.has(filters.campus)
+      ? filters.campus
+      : DEFAULT_EXPLORER_FILTERS.campus,
+    career: filters.career === DEFAULT_EXPLORER_FILTERS.career || availableCareers.has(filters.career)
+      ? filters.career
+      : DEFAULT_EXPLORER_FILTERS.career,
+    shift: filters.shift === DEFAULT_EXPLORER_FILTERS.shift || availableShifts.has(filters.shift)
+      ? filters.shift
+      : DEFAULT_EXPLORER_FILTERS.shift,
+  };
+}
+
+function migratePersistedState(persisted: unknown): Pick<AcademicState, "catalog" | "enrolled" | "exams" | "calculatorGrades" | "explorerFilters"> {
   const data = (typeof persisted === "object" && persisted !== null ? persisted : {}) as {
     catalog?: Subject[];
     enrolled?: EnrolledSubject[];
     exams?: Exam[];
     calculatorGrades?: GradeInputs;
+    explorerFilters?: unknown;
   };
   const catalog = Array.isArray(data.catalog) ? data.catalog : sampleCatalog;
   const enrolled = Array.isArray(data.enrolled) ? data.enrolled : [];
@@ -91,6 +140,7 @@ function migratePersistedState(persisted: unknown): Pick<AcademicState, "catalog
     enrolled,
     exams: uniqueExams([...legacyExams, ...(Array.isArray(data.exams) ? data.exams : [])]),
     calculatorGrades: normalizeCalculatorGrades(data.calculatorGrades),
+    explorerFilters: validateExplorerFilters(normalizeExplorerFilters(data.explorerFilters), catalog),
   };
 }
 
@@ -101,12 +151,21 @@ export const useAcademicStore = create<AcademicState>()(
       enrolled: [],
       exams: sampleExams,
       calculatorGrades: initialGrades(),
-      setCatalog: (catalog) => set({ catalog }),
+      explorerFilters: DEFAULT_EXPLORER_FILTERS,
+      setCatalog: (catalog) =>
+        set((state) => ({ catalog, explorerFilters: validateExplorerFilters(state.explorerFilters, catalog) })),
       importPlan: (catalog, importedExams) =>
-        set((state) => ({
-          catalog: catalog.length ? catalog : state.catalog,
-          exams: uniqueExams([...state.exams.filter(({ origen }) => origen !== "excel"), ...importedExams]),
-        })),
+        set((state) => {
+          const nextCatalog = catalog.length ? catalog : state.catalog;
+          return {
+            catalog: nextCatalog,
+            exams: uniqueExams([...state.exams.filter(({ origen }) => origen !== "excel"), ...importedExams]),
+            explorerFilters: validateExplorerFilters(state.explorerFilters, nextCatalog),
+          };
+        }),
+      updateExplorerFilters: (patch) =>
+        set((state) => ({ explorerFilters: { ...state.explorerFilters, ...patch } })),
+      resetExplorerFilters: () => set({ explorerFilters: DEFAULT_EXPLORER_FILTERS }),
       addSubject: (subject) =>
         set((state) => {
           if (state.enrolled.some(({ subject: current }) => current.id === subject.id)) return state;
@@ -149,7 +208,7 @@ export const useAcademicStore = create<AcademicState>()(
     }),
     {
       name: "fpuna-manager-state",
-      version: 3,
+      version: 5,
       migrate: (persisted) => migratePersistedState(persisted),
     },
   ),

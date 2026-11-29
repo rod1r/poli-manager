@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Info, Search, SlidersHorizontal, X } from "lucide-react";
 import { hasScheduleConflict } from "../../domain/schedule";
 import { useAcademicStore } from "../../store/useAcademicStore";
@@ -7,19 +7,10 @@ import { CourseCard } from "./CourseCard";
 import { SemesterGroup } from "./SemesterGroup";
 
 export function ExplorerView() {
-  const { catalog, enrolled, addSubject } = useAcademicStore();
-  const [search, setSearch] = useState("");
-  const [campus, setCampus] = useState("Todas las sedes");
-  const [career, setCareer] = useState("Todas las carreras");
-  const [emphasis, setEmphasis] = useState("Todos los énfasis");
-  const [shift, setShift] = useState("Todos los turnos");
-  const [onlyFinal, setOnlyFinal] = useState(false);
+  const { catalog, enrolled, addSubject, explorerFilters, updateExplorerFilters, resetExplorerFilters } = useAcademicStore();
+  const { search, campus, career, shift, onlyFinal } = explorerFilters;
 
   const careers = useMemo(() => [...new Set(catalog.map(({ career }) => career).filter(Boolean))].sort(), [catalog]);
-  const emphases = useMemo(
-    () => [...new Set(catalog.map(({ emphasis }) => emphasis).filter((value): value is string => Boolean(value)))].sort(),
-    [catalog],
-  );
   const subjects = useMemo(
     () =>
       catalog.filter((subject) => {
@@ -27,13 +18,12 @@ export function ExplorerView() {
         return (
           (campus === "Todas las sedes" || subject.campus === campus) &&
           (career === "Todas las carreras" || subject.career === career) &&
-          (emphasis === "Todos los énfasis" || subject.emphasis === emphasis) &&
           (shift === "Todos los turnos" || subject.shift === shift) &&
           (!onlyFinal || subject.onlyFinal) &&
           text.includes(search.toLocaleLowerCase("es"))
         );
       }),
-    [catalog, campus, career, emphasis, shift, onlyFinal, search],
+    [catalog, campus, career, shift, onlyFinal, search],
   );
   const groups = useMemo(() => {
     const map = new Map<number, Subject[]>();
@@ -46,18 +36,8 @@ export function ExplorerView() {
     Boolean(search) ||
     campus !== "Todas las sedes" ||
     career !== "Todas las carreras" ||
-    emphasis !== "Todos los énfasis" ||
     shift !== "Todos los turnos" ||
     onlyFinal;
-
-  const resetFilters = () => {
-    setSearch("");
-    setCampus("Todas las sedes");
-    setCareer("Todas las carreras");
-    setEmphasis("Todos los énfasis");
-    setShift("Todos los turnos");
-    setOnlyFinal(false);
-  };
 
   return (
     <section className="view">
@@ -88,12 +68,12 @@ export function ExplorerView() {
           <input
             className="input"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => updateExplorerFilters({ search: event.target.value })}
             placeholder="Buscar asignatura o docente"
             aria-label="Buscar asignatura o docente"
           />
           {search && (
-            <button className="search-clear" aria-label="Borrar búsqueda" onClick={() => setSearch("")}>
+            <button className="search-clear" aria-label="Borrar búsqueda" onClick={() => updateExplorerFilters({ search: "" })}>
               <X size={16} />
             </button>
           )}
@@ -102,7 +82,7 @@ export function ExplorerView() {
         <div className="filter-grid">
           <label className="field">
             <span className="field-label">Sede</span>
-            <select className="select" value={campus} onChange={(event) => setCampus(event.target.value)}>
+            <select className="select" value={campus} onChange={(event) => updateExplorerFilters({ campus: event.target.value })}>
               <option value="Todas las sedes">Todas</option>
               {[...new Set(catalog.map(({ campus: value }) => value))].map((value) => (
                 <option key={value}>{value}</option>
@@ -111,7 +91,7 @@ export function ExplorerView() {
           </label>
           <label className="field">
             <span className="field-label">Carrera</span>
-            <select className="select" value={career} onChange={(event) => setCareer(event.target.value)}>
+            <select className="select" value={career} onChange={(event) => updateExplorerFilters({ career: event.target.value })}>
               <option value="Todas las carreras">Todas</option>
               {careers.map((value) => (
                 <option key={value}>{value}</option>
@@ -119,17 +99,8 @@ export function ExplorerView() {
             </select>
           </label>
           <label className="field">
-            <span className="field-label">Énfasis</span>
-            <select className="select" value={emphasis} onChange={(event) => setEmphasis(event.target.value)}>
-              <option value="Todos los énfasis">Todos</option>
-              {emphases.map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
             <span className="field-label">Turno</span>
-            <select className="select" value={shift} onChange={(event) => setShift(event.target.value)}>
+            <select className="select" value={shift} onChange={(event) => updateExplorerFilters({ shift: event.target.value })}>
               <option value="Todos los turnos">Todos</option>
               {[...new Set(catalog.map(({ shift: value }) => value).filter(Boolean))].map((value) => (
                 <option key={value}>{value}</option>
@@ -140,11 +111,11 @@ export function ExplorerView() {
 
         <div className="filter-foot">
           <label className="checkbox">
-            <input type="checkbox" checked={onlyFinal} onChange={(event) => setOnlyFinal(event.target.checked)} />
+            <input type="checkbox" checked={onlyFinal} onChange={(event) => updateExplorerFilters({ onlyFinal: event.target.checked })} />
             <span>Mostrar solo materias con derecho a examen final</span>
           </label>
           {hasFilters && (
-            <button className="btn btn-ghost btn-sm" onClick={resetFilters}>
+            <button className="btn btn-ghost btn-sm" onClick={resetExplorerFilters}>
               Limpiar filtros
             </button>
           )}
@@ -179,7 +150,7 @@ export function ExplorerView() {
           <p>Cambiá los filtros aplicados o importá la planilla oficial de la facultad.</p>
           {hasFilters && (
             <div className="empty-actions">
-              <button className="btn btn-secondary" onClick={resetFilters}>
+              <button className="btn btn-secondary" onClick={resetExplorerFilters}>
                 Limpiar filtros
               </button>
             </div>
