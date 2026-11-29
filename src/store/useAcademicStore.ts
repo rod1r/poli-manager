@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import type { AttendanceInputs, EnrolledSubject, GradeInputs } from "../types/academic";
 import { createExamId, legacyExamToExam } from "../domain/exams";
 import type { Exam, Subject } from "../types/catalog";
-import { sampleCatalog } from "../data/sampleCatalog";
+import { sampleCatalog, sampleExams } from "../data/sampleCatalog";
 
 interface AcademicState {
   catalog: Subject[];
@@ -99,7 +99,7 @@ export const useAcademicStore = create<AcademicState>()(
     (set, get) => ({
       catalog: sampleCatalog,
       enrolled: [],
-      exams: [],
+      exams: sampleExams,
       calculatorGrades: initialGrades(),
       setCatalog: (catalog) => set({ catalog }),
       importPlan: (catalog, importedExams) =>

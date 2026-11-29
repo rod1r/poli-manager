@@ -11,9 +11,9 @@ export function downloadSchedulePng(subjects: Subject[]): void {
   const context = canvas.getContext("2d");
   if (!context) throw new Error("No se pudo crear el canvas para exportar el horario.");
   context.scale(scale, scale);
-  context.fillStyle = "#f8fafc";
+  context.fillStyle = "#f5f4f0";
   context.fillRect(0, 0, width, height);
-  context.fillStyle = "#0f172a";
+  context.fillStyle = "#17191c";
   context.font = "700 24px system-ui, sans-serif";
   context.fillText("Mi Horario · FP-UNA", 32, 42);
 
@@ -28,16 +28,16 @@ export function downloadSchedulePng(subjects: Subject[]): void {
   context.font = "600 13px system-ui, sans-serif";
   DAYS.forEach((day, index) => {
     const x = left + index * cellWidth;
-    context.fillStyle = "#1e293b";
+    context.fillStyle = "#17191c";
     context.fillText(day, x + 7, top - 12);
-    context.strokeStyle = "#cbd5e1";
+    context.strokeStyle = "#e4e1d9";
     context.strokeRect(x, top, cellWidth, gridHeight);
   });
   for (let hour = startMinute / 60; hour <= endMinute / 60; hour += 1) {
     const y = top + ((hour * 60 - startMinute) / (endMinute - startMinute)) * gridHeight;
-    context.fillStyle = "#475569";
+    context.fillStyle = "#5c6166";
     context.fillText(`${String(hour).padStart(2, "0")}:00`, 34, y + 4);
-    context.strokeStyle = "#e2e8f0";
+    context.strokeStyle = "#e4e1d9";
     context.beginPath();
     context.moveTo(left, y);
     context.lineTo(left + cellWidth * DAYS.length, y);
@@ -51,11 +51,12 @@ export function downloadSchedulePng(subjects: Subject[]): void {
       const x = left + dayIndex * cellWidth + 4;
       const y = top + ((interval.start - startMinute) / (endMinute - startMinute)) * gridHeight;
       const blockHeight = ((interval.end - interval.start) / (endMinute - startMinute)) * gridHeight;
-      context.fillStyle = ["#dbeafe", "#dcfce7", "#fef3c7", "#fce7f3"][subjectIndex % 4];
+      context.fillStyle = ["#e8eefc", "#e4f1e8", "#f8eedc", "#eee9f9", "#e3f0ef", "#f9e8e8"][subjectIndex % 6];
       context.fillRect(x, y, cellWidth - 8, blockHeight);
-      context.fillStyle = "#0f172a";
+      context.fillStyle = "#17191c";
       context.font = "600 11px system-ui, sans-serif";
       context.fillText(subject.name.slice(0, 21), x + 5, y + 15);
+      context.fillStyle = "#5c6166";
       context.font = "10px system-ui, sans-serif";
       context.fillText(`${formatMinutes(interval.start)}-${formatMinutes(interval.end)}`, x + 5, y + 29);
       if (block.room) context.fillText(block.room.slice(0, 21), x + 5, y + 42);

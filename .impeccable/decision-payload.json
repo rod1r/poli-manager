@@ -1,0 +1,167 @@
+{
+  "title": "Elegí el mundo visual",
+  "question": "La tirada asignó Cota. Podés quedártela, tomar una alternativa o pedir otra mano.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Cota",
+      "kicker": "THE ROLL",
+      "lineage": "hojas de dibujo técnico y planos de taller",
+      "thesis": "El semestre como un plano de obra: cada plazo y cada margen, acotado.",
+      "palette": ["#123B3A", "#EDEAE3", "#C1442E", "#2E5C8A", "#1C1F1E"],
+      "materials": ["papel de dibujo", "tinta grafito", "lápiz rojo"],
+      "viewport": "Barra lateral de tinta profunda, banda «Hoy» con tres cotas y grilla semanal con eje de tiempo y línea de ahora.",
+      "risk": "Puede sentirse industrial si el rojo y la retícula no se dosifican; el registro debe ser académico, no de taller.",
+      "raised": [
+        {
+          "from": "challenger-timetable",
+          "raise": "La grilla semanal se compone como un horario de estación: eje de tiempo, columnas alineadas, cifras tabulares y ningún card dentro de otro card."
+        },
+        {
+          "from": "challenger-map",
+          "raise": "El color de estado es plano y sin degradados; cada estado vive en una plaqueta con borde y etiqueta."
+        },
+        {
+          "from": "challenger-lexicon",
+          "raise": "El catálogo nombra el rango visible («Semestres 1–4 de 10») en una guía fija sobre la lista."
+        },
+        {
+          "from": "challenger-specimen",
+          "raise": "La calculadora muestra PEP y RP como lectura viva que se actualiza al escribir, no como un número que aparece al final."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "pick-acta",
+      "kind": "pick",
+      "label": "Acta",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "actas y planillas oficiales de la facultad",
+      "thesis": "La app como el acta que la facultad ya te entregó: tablas claras, sellos de estado y fechas que se leen de un vistazo.",
+      "palette": ["#1F4E79", "#F7F4EC", "#A32B2B", "#1B1B18"],
+      "materials": ["papel de acta", "tinta de sello", "mono de máquina"],
+      "viewport": "Barra superior con membrete, hoja de registro con la tabla de clases de hoy y un sello HABILITADO inclinado sobre el margen.",
+      "risk": "Es la dirección más previsible para un producto académico; el sello se vuelve decorativo si no codifica estado real.",
+      "html": ".impeccable/mocks/decision/pick-acta.html",
+      "comp": ".impeccable/mocks/decision/pick-acta.webp"
+    },
+    {
+      "id": "challenger-warm",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-warm-consumer-app-surface",
+      "label": "App de bolsillo",
+      "lineage": "apps de consumo con tarjetas suaves",
+      "thesis": "Todo cabe en una tarjeta cómoda y el único color fuerte es lo que podés tocar.",
+      "palette": ["#FBF7F2", "#FFFFFF", "#1F2933", "#1D6FF2"],
+      "materials": ["tarjetas suaves", "resorte al presionar"],
+      "viewport": "Columna centrada de tarjetas con barra inferior persistente y un botón azul para importar.",
+      "verdict": "competitive",
+      "case": "Fusiona limpio: el estudiante reconoce el patrón al instante; pierde especificidad académica y desaprovecha el escritorio.",
+      "risk": "Familiar hasta lo genérico; la urgencia y la asistencia compiten por el mismo acento.",
+      "html": ".impeccable/mocks/decision/challenger-warm.html",
+      "comp": ".impeccable/mocks/decision/challenger-warm.webp",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-warm-consumer-app-surface-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-warm-consumer-app-surface.webp"
+    },
+    {
+      "id": "challenger-board",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board",
+      "label": "Tablero de exámenes",
+      "lineage": "pases de embarque y tableros de puerta",
+      "thesis": "Cada examen es una salida: fecha, aula-puerta y un estado que se sostiene hasta que lo ves.",
+      "palette": ["#101418", "#F4F4F2", "#D9480F", "#8A8F98"],
+      "materials": ["paneles de alto contraste", "bloque mono escaneable"],
+      "viewport": "Tablero de próximos exámenes ordenado por fecha, con una fila reprogramada en naranja y el horario como panel secundario.",
+      "verdict": "competitive",
+      "case": "Fusiona muy bien con exámenes y urgencia; el motivo de viaje pesa más que la facultad y deja débiles catálogo y notas.",
+      "risk": "El pase de embarque puede sentirse ajeno y robar protagonismo al horario.",
+      "html": ".impeccable/mocks/decision/challenger-board.html",
+      "comp": ".impeccable/mocks/decision/challenger-board.webp",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "kind": "challenger",
+      "catalogId": "rw-timetable-slide-rack",
+      "label": "Horario de bolsillo",
+      "lineage": "horarios de ferrocarril y aerolíneas",
+      "thesis": "Un solo tamaño de letra y columnas inclinadas como un horario de bolsillo.",
+      "palette": ["#D9A400", "#E8E3D5", "#1C1F1E", "#C8452C", "#2F5D3A"],
+      "materials": ["vidrio tintado", "regla de acetato"],
+      "viewport": "Estantes inclinados de horarios con una sola escala tipográfica.",
+      "verdict": "declined",
+      "case": "La inclinación y el tamaño único estorban la lectura de un horario académico denso.",
+      "kept": "El ritmo de columnas y las cifras tabulares para la grilla semanal.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack.webp"
+    },
+    {
+      "id": "challenger-map",
+      "kind": "challenger",
+      "catalogId": "aww2-zoo-gardens-guide-map",
+      "label": "Mapa de campus",
+      "lineage": "guías ilustradas de parques",
+      "thesis": "El campus como lóbulos de color plano con cápsulas de estado.",
+      "palette": ["#8ED462", "#F5F1E4", "#FF705D", "#2BA0FF", "#2C2E2A"],
+      "materials": ["color plano", "SVG continuo"],
+      "viewport": "Un lóbulo dominante por pantalla y cápsulas de color.",
+      "verdict": "declined",
+      "case": "La metáfora de mapa no organiza exámenes, notas ni asistencia; sería un disfraz.",
+      "kept": "Color de estado plano, sin degradados, siempre dentro de una plaqueta con borde.",
+      "hero": "https://impeccable.style/worlds/cards/aww2-zoo-gardens-guide-map-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/aww2-zoo-gardens-guide-map.webp"
+    },
+    {
+      "id": "challenger-lexicon",
+      "kind": "challenger",
+      "catalogId": "rw-lexicon-shoulder-and-plate",
+      "label": "Léxico",
+      "lineage": "léxicos y páginas de referencia del XIX",
+      "thesis": "Entradas rankeadas por aparato y palabras guía que nombran el tramo visible.",
+      "palette": ["#F2EBDD", "#171614", "#B23A2E", "#C9A227", "#1F6B4F"],
+      "materials": ["tinta de grabado", "papel verjurado"],
+      "viewport": "Doble columna con palabras guía y una lámina de color bordeada.",
+      "verdict": "declined",
+      "case": "La página de léxico impone columnas y densidad de lectura que no sirven a una app de consulta rápida.",
+      "kept": "La guía fija que nombra el rango visible del catálogo.",
+      "hero": "https://impeccable.style/worlds/cards/rw-lexicon-shoulder-and-plate-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-lexicon-shoulder-and-plate.webp"
+    },
+    {
+      "id": "challenger-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Espécimen variable",
+      "lineage": "especímenes tipográficos interactivos",
+      "thesis": "Un eje que remodela toda la pantalla en vivo y una lectura mono que sigue el cambio.",
+      "palette": ["#FAFAF7", "#111111", "#E4572E"],
+      "materials": ["tipografía variable", "grilla de glifos"],
+      "viewport": "Un glifo gigante y un control que reescribe la página entera.",
+      "verdict": "declined",
+      "case": "Es una herramienta de tipógrafos, no el mundo de un estudiante; la interacción roba foco a la tarea.",
+      "kept": "La lectura viva: PEP y RP se actualizan mientras escribís, con el valor anterior a la vista.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/variable-font-specimen.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "La app estándar",
+    "thesis": "Lo que la categoría ya espera, ejecutado con oficio.",
+    "palette": ["#FFFFFF", "#0F172A", "#2563EB", "#F1F5F9"],
+    "materials": ["grilla limpia", "tipografía de sistema"],
+    "viewport": "Barra lateral, tarjetas blancas y una grilla semanal convencional.",
+    "risk": "Indistinguible de la competencia por diseño.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}
