@@ -31,7 +31,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-height: var(--header-height);
-  padding: max(0.75rem, env(safe-area-inset-top)) var(--space-4) 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 0.75rem) var(--space-4) 0;
   background: var(--canvas);
   border-bottom: 1px solid var(--line);
 }
@@ -98,8 +98,8 @@
   z-index: 30;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: var(--bottom-nav-height);
-  padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+  min-height: var(--bottom-nav-height);
+  padding: 0.625rem 8px calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
@@ -935,7 +935,7 @@
 
 .toast {
   position: fixed;
-  top: calc(var(--header-height) + 8px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--header-height) + 8px);
   right: 12px;
   left: 12px;
   z-index: 60;

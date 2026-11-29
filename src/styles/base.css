@@ -120,7 +120,7 @@ p {
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) calc(var(--bottom-nav-height) + var(--space-6));
+  padding: var(--space-5) var(--space-4) calc(5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .view {
